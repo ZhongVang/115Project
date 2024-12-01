@@ -86,8 +86,8 @@ int main() {
                 char move;
                 cin >> move;
 
-                // Attempt the player's move
-                bool moveSuccess = player.Move(move, remainingTime);
+                // Attempt the player's move, passing enemy object to check proximity for Secret Terrain
+                bool moveSuccess = player.Move(move, remainingTime, enemy);
 
                 if (moveSuccess) {
                     // Deduct move time from the remaining delay
