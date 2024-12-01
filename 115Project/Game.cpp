@@ -47,27 +47,26 @@ int main() {
         // Display game instructions
         DisplayInstructions();
 
-        bool validMove = true;
         bool gameOver = false;
-        int playerMovesLeft = 3;  // Player is allowed 3 moves
 
         while (!gameOver) {
-            if (!validMove) {
-                cout << "Invalid move. Try again.\n";
-            }
-            system("cls");  // Clear the console
+            system("cls");
             DisplayInstructions();
-
-            // Update and display the map with current player and enemy positions
             map.SetPlayerPos(player.GetX(), player.GetY());
             map.SetEnemyPos(enemy.GetX(), enemy.GetY());
             map.Display();
 
-            // Check if player reached the secret path
-            pair<int, int> secretPath = map.GetSecretPos();
-            if (secretPath.first != -1 && player.GetX() == secretPath.first && player.GetY() == secretPath.second) {
-                cout << "Congratulations! You reached the secret path and won the game!" << endl;
-                break;
+            // Check if player reached the secret path or the win condition
+            pair<int, int> WinSQ = map.GetSecretPos();
+            if (WinSQ.first != -1 && player.GetX() == WinSQ.first && player.GetY() == WinSQ.second) {
+                cout << "Congratulations! You reached the winning square!" << endl;
+                break; // Exit the loop since the player won
+            }
+
+            // Check if the player reached the 'O' (winning) square
+            if (map.GetTerrain(player.GetX(), player.GetY()) == 'O') {
+                cout << "Congratulations! You won the game!" << endl;
+                break; // Exit the loop since the player won
             }
 
             // Check for collision
@@ -94,10 +93,17 @@ int main() {
                     int moveCost = map.GetCost(player.GetX(), player.GetY()) * BASE_TIME;
                     remainingTime -= moveCost;
 
+                    // Check if the player reached the 'O' square again after moving
+                    if (map.GetTerrain(player.GetX(), player.GetY()) == 'O') {
+                        cout << "Congratulations! You won the game!" << endl;
+                        gameOver = true; // End the game loop
+                        break; // Exit the loop since the player won
+                    }
+
                     // Check for collision after the move
                     if (map.Collision()) {
                         cout << "Game Over! The enemy caught you!" << endl;
-                        gameOver = true;
+                        gameOver = true; // End the game loop
                     }
                 }
                 else {

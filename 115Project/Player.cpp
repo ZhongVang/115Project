@@ -33,6 +33,34 @@ bool Player::Move(char direction, int& remainingTime, const Enemy& enemy) {
         return false;
     }
 
+    // Get terrain cost of the destination cell
+    int moveCost = map.GetCost(newX, newY) * BASE_TIME;
+
+    // Check if the player is attempting to move to the secret path
+    pair<int, int> secretPath = map.GetSecretPos();
+    if (newX == secretPath.first && newY == secretPath.second) {
+        // Teleport the player to the other side of the secret path
+        cout << "Player entered secret path! Teleporting...\n";
+
+        // Teleportation logic based on direction
+        if (direction == 'w') newY -= 2;  // Adjust based on your grid logic
+        else if (direction == 's') newY += 2;
+        else if (direction == 'a') newX -= 2;
+        else if (direction == 'd') newX += 2;
+
+        // Ensure the new position is within bounds (if needed)
+        if (IsValidMove(newX, newY)) {
+            SetPos(newX, newY);  // Update the player's position after teleportation
+            remainingTime -= moveCost;  // Deduct time for the teleportation move
+            cout << "Player teleported to: (" << newX << ", " << newY << ")" << endl;
+            return true;  // Exit the move after teleportation
+        }
+        else {
+            cout << "Teleportation move is out of bounds!\n";
+            return false;  // Teleport failed, invalid position
+        }
+    }
+
     // Check if the player is adjacent to the enemy and trying to move into the enemy's cell
     if (IsAdjToEnemy(enemy) && newX == enemy.GetX() && newY == enemy.GetY()) {
         cout << "The enemy is in that direction! You lose!" << endl;
@@ -40,39 +68,12 @@ bool Player::Move(char direction, int& remainingTime, const Enemy& enemy) {
         return false;
     }
 
-    // Get terrain cost of the destination cell
-    int moveCost = map.GetCost(newX, newY) * BASE_TIME;
-
-    // Check if the player is attempting to move to the secret path
-    pair<int, int> secretPath = map.GetSecretPos();
-    if (newX == secretPath.first && newY == secretPath.second) {
-        // Calculate the distance to the enemy (Manhattan distance)
-        int distanceToEnemy = abs(enemy.GetX() - x) + abs(enemy.GetY() - y);
-
-        // Debugging output to see the values
-        cout << "Distance to enemy: " << distanceToEnemy << endl;
-
-        // Define a threshold for the "too close" condition (e.g., 500ms = 5 grid units, or adjust based on your system)
-        int thresholdDistance = 5;  // Adjust this value if necessary
-
-        // Check if the enemy is too close
-        if (distanceToEnemy <= thresholdDistance) {
-            cout << "Cannot move to the secret path, enemy is too close.\n";
-            return false;
-        }
-        else {
-            cout << "Player can move to the secret path, as enemy is far enough away.\n";
-            SetPos(newX, newY);
-            remainingTime -= moveCost;
-            return true;
-        }
-    }
-
     // Check if the player has enough remaining time for this move
     if (moveCost > remainingTime) {
         cout << "Not enough time for this move.\n";
         return false;
     }
+    cout << "Player attempting move to: (" << newX << ", " << newY << ")\n";
 
     // Update the player's position and reduce the remaining time
     SetPos(newX, newY);
@@ -81,6 +82,8 @@ bool Player::Move(char direction, int& remainingTime, const Enemy& enemy) {
     cout << "Player moved to: (" << newX << ", " << newY << ") with " << remainingTime << "ms left.\n";
     return true;
 }
+
+
 
 bool Player::IsAdjToEnemy(const Enemy& enemy) const {
     // Check if the player is adjacent to the enemy (8 directions)
@@ -95,11 +98,8 @@ void Player::GameOver() {
 }
 
 
-
-
-
 bool Player::IsValidMove(int newX, int newY) const {
-    if (newX < 0 || newX >= map.GetHeight() || newY < 0 || newY >= map.GetWidth()) {
+    if (newX < 0 || newX >= map.GetWidth() || newY < 0 || newY >= map.GetHeight()) {
         return false; 
     }
     return map.IsPassable(newX, newY);  

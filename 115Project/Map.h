@@ -8,7 +8,7 @@ enum Terrain {
 	Grass,
 	Empty,
 	Secret,
-	Unit
+	Win
 };
 
 class Map {

@@ -136,7 +136,7 @@ bool Enemy::IsValidMove(int newX, int newY) const {
         return false;
     }
     Terrain destinationTerrain = map.GetTerrain(newX, newY);
-    if (destinationTerrain == Wall) {
+    if (destinationTerrain == Wall || destinationTerrain == Secret) {
         return false;
     }
     return true;
