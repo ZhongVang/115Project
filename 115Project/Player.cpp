@@ -39,16 +39,6 @@ bool Player::Move(char direction, int& remainingTime, const Enemy& enemy) {
     // Check if the player is attempting to move to the secret path
     pair<int, int> secretPath = map.GetSecretPos();
     if (newX == secretPath.first && newY == secretPath.second) {
-        // Teleport the player to the other side of the secret path
-        cout << "Player entered secret path! Teleporting...\n";
-
-        // Teleportation logic based on direction
-        if (direction == 'w') newY -= 2;  // Adjust based on your grid logic
-        else if (direction == 's') newY += 2;
-        else if (direction == 'a') newX -= 2;
-        else if (direction == 'd') newX += 2;
-
-        // Ensure the new position is within bounds (if needed)
         if (IsValidMove(newX, newY)) {
             SetPos(newX, newY);  // Update the player's position after teleportation
             remainingTime -= moveCost;  // Deduct time for the teleportation move

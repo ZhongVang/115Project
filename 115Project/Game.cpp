@@ -56,16 +56,10 @@ int main() {
             map.SetEnemyPos(enemy.GetX(), enemy.GetY());
             map.Display();
 
-            // Check if player reached the secret path or the win condition
-            pair<int, int> WinSQ = map.GetSecretPos();
-            if (WinSQ.first != -1 && player.GetX() == WinSQ.first && player.GetY() == WinSQ.second) {
-                cout << "Congratulations! You reached the winning square!" << endl;
-                break; // Exit the loop since the player won
-            }
-
             // Check if the player reached the 'O' (winning) square
             if (map.GetTerrain(player.GetX(), player.GetY()) == 'O') {
                 cout << "Congratulations! You won the game!" << endl;
+                gameOver = true;
                 break; // Exit the loop since the player won
             }
 
