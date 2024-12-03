@@ -45,19 +45,17 @@ void Graph::convertM2G(const Map& map) {
     for (int row = 0; row < height; row++) {
         for (int col = 0; col < width; col++) {
             int currVer = row * width + col;
-            bool isPassable = map.IsPassable(row, col);
-            if (isPassable) {
+            if (map.EnemyIsPassable(row, col)) {
                 const int dRow[] = { -1, 1, 0, 0 };
                 const int dCol[] = { 0, 0, -1, 1 };
                 for (int i = 0; i < 4; i++) {
                     int nRow = row + dRow[i];
                     int nCol = col + dCol[i];
-                    bool isNeighborPassable = (nRow >= 0 && nRow < height && nCol >= 0 && nCol < width && map.IsPassable(nRow, nCol));
+                    bool isNeighborPassable = (nRow >= 0 && nRow < height && nCol >= 0 && nCol < width && map.EnemyIsPassable(nRow, nCol));
                     if (isNeighborPassable) {
                         int neighbor = nRow * width + nCol;
                         int weight = map.GetCost(nRow, nCol);
                         InsertEdge(currVer, neighbor, weight);
-                        InsertEdge(neighbor, currVer, weight);  
                     }
                 }
             }
@@ -87,7 +85,7 @@ void Graph::Dijkstra(int src, int* dist, int* pred)const {
             int weight = neighbor->weight; 
             if (dist[u] + weight < dist[v]) {
                 dist[v] = dist[u] + weight; 
-                pred[v] = u;                
+                pred[v] = u;              
                 pq.Push(v, dist[v]);      
             }
             neighbor = neighbor->next; 

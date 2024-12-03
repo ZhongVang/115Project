@@ -23,6 +23,7 @@ public:
 	void SetTerrain(int x, int y, int type);
 	Terrain GetTerrain(int x, int y)const;
 	bool IsPassable(int x, int y)const;
+	bool EnemyIsPassable(int x, int y) const;
 	int GetWidth()const;
 	int GetHeight()const;
 	std::pair<int, int> GetSecretPos() const;
@@ -33,6 +34,8 @@ public:
 	void SetEnemyPos(int x, int y);
 	bool Collision()const;
 	void Display();
+	void DebugPrintMap();
+	void DebugPrintRow(int row);
 	int GetPlayerX()const;
 	int GetPlayerY()const;
 	int GetEnemyX()const;
