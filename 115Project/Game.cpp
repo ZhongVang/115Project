@@ -86,7 +86,6 @@ void Game::EnemyMove() {
 	}
 }
 
-
 bool Game::MoveEToP() {
 	if (enemy.GetX() < player.GetX()) {
 		enemy.SetPos(enemy.GetX() + 1, enemy.GetY());
@@ -114,4 +113,38 @@ void Game::SetPlayerPos(int x, int y) {
 
 void Game::SetEnemyPos(int x, int y) {
 	enemy.SetPos(x, y);
+}
+
+void Game::GameLoop() {
+	while (true) {
+		// Step 1: Check for Win/Loss condition before any movement
+		if (WinLossCheck()) {
+			break;  // End game if player wins or loses
+		}
+
+		// Step 2: Get Player's Move Input
+		char playerMove;
+		cout << "Enter your move (w/a/s/d): ";
+		cin >> playerMove;
+
+		// Step 3: Player Moves
+		if (!PlayerMove(playerMove)) {
+			continue;  // If the player move is invalid, skip enemy move
+		}
+
+		// Step 4: Check for Win/Loss after Player's Move
+		if (WinLossCheck()) {
+			break;  // Exit if the game ends
+		}
+
+		// Step 5: Check if Player is on Grass and allow Enemy to Move
+		if (WinLossCheck()) {
+			EnemyMove();  // Enemy moves until their cost >= player's cost
+		}
+
+		// Step 6: Check for Win/Loss after Enemy's Move
+		if (WinLossCheck()) {
+			break;  // Exit if the game ends
+		}
+	}
 }

@@ -19,7 +19,6 @@ private:
 	bool IsOnGrass();
 	void SetPlayerPos(int x, int y);
 	void SetEnemyPos(int x, int y);
-	int GetPlayerMoveCost();
 
 public:
 	Game(Map& map, Player& player, Enemy& enemy);
