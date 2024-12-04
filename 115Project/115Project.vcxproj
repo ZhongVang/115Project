@@ -138,6 +138,7 @@
   <ItemGroup>
     <ClInclude Include="Constant.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Game.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Unit.h" />
     <ClInclude Include="Graph.h" />
