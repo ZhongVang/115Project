@@ -17,14 +17,14 @@ void Enemy::Move(int newX, int newY) {
     SetPos(newX, newY);
 }
 
-int Enemy::Move(int playerX, int playerY, const Graph& graph) {
+void Enemy::Move(int playerX, int playerY, const Graph& graph) {
     // Calculate Manhattan distance between enemy and player
     int distance = abs(playerX - x) + abs(playerY - y);
 
     if (distance <= 5) {
         if (distance < 1) {
             SetPos(playerX, playerY);
-            return 0;
+            return;
         }
 
         // Player is within detection range, use Dijkstra's algorithm
@@ -37,20 +37,12 @@ int Enemy::Move(int playerX, int playerY, const Graph& graph) {
         int* pred = new int[numVertex];
         graph.Dijkstra(playerVertex, dist, pred);
 
-
-        if (pred[enemyVertex] == -1) {
-            delete[] dist;
-            delete[] pred;
-            return 0; // If no path, return a delay of 0 (no movement)
-        }
-
         int currentVertex = enemyVertex;
 
         // Calculate the terrain cost of the first cell the enemy moves into
         int nextVertex = pred[currentVertex];
         int nextX = nextVertex / map.GetWidth();
         int nextY = nextVertex % map.GetWidth();
-        int enemyMoveDelay = map.GetCost(nextX, nextY) * BASE_TIME; // Delay based on terrain cost
 
         // Enemy moves, update its position
         if (IsValidMove(nextX, nextY)) {
@@ -98,34 +90,17 @@ int Enemy::Move(int playerX, int playerY, const Graph& graph) {
                 SetPos(newX, newY);
                 cout << "Enemy roamed to: (" << newX << ", " << newY << ")" << endl;
 
-                // Delay the enemy's movement based on terrain cost
-                int roamDelay = map.GetCost(newX, newY) * BASE_TIME;
-                std::this_thread::sleep_for(std::chrono::milliseconds(roamDelay));
-
-                // Clean up dynamic memory
-                for (int i = 0; i < 4; ++i) {
-                    delete[] validMoves[i];
-                }
-                delete[] validMoves;
-
-                return roamDelay;
             }
             for (int i = 0; i < 4; ++i) {
                 delete[] validMoves[i];
             }
             delete[] validMoves;
 
-            return 0;
+            return;
         }
-
-        // Delay the enemy's movement based on terrain cost
-        std::this_thread::sleep_for(std::chrono::milliseconds(enemyMoveDelay));
 
         delete[] dist;
         delete[] pred;
-
-        // Return the enemy's move delay
-        return enemyMoveDelay;
 
     }
     else {
@@ -168,24 +143,20 @@ int Enemy::Move(int playerX, int playerY, const Graph& graph) {
             SetPos(newX, newY);
             cout << "Enemy roamed to: (" << newX << ", " << newY << ")" << endl;
 
-            // Delay the enemy's movement based on terrain cost
-            int roamDelay = map.GetCost(newX, newY) * BASE_TIME;
-            std::this_thread::sleep_for(std::chrono::milliseconds(roamDelay));
-
             // Clean up dynamic memory
             for (int i = 0; i < 4; ++i) {
                 delete[] validMoves[i];
             }
             delete[] validMoves;
 
-            return roamDelay;
+            return;
         }
         for (int i = 0; i < 4; ++i) {
             delete[] validMoves[i];
         }
         delete[] validMoves;
 
-        return 0;
+        return;
     }
 }
 

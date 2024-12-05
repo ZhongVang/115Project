@@ -86,7 +86,7 @@ int main() {
                 gameOver = true;
             }
 
-            this_thread::sleep_for(chrono::milliseconds(500));
+            /*this_thread::sleep_for(chrono::milliseconds(400));*/
         }
 
     }

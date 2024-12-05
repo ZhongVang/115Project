@@ -6,6 +6,6 @@ class Enemy : public Unit {
 public:
     Enemy(int startX, int startY, const Map& mapRef, const Graph& graph);
     void Move(int newX, int newY) override;
-    int Move(int playerX, int playerY, const Graph& graph);
+    void Move(int playerX, int playerY, const Graph& graph);
     bool IsValidMove(int newX, int newY)const override;
 };
