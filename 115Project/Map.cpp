@@ -172,6 +172,18 @@ pair<int, int> Map::GetSecretPos() const {
     return { -1, -1 };
 }
 
+pair<int, int> Map::GetWinPos() const {
+    for (int i = 0; i < height; ++i) {
+        for (int j = 0; j < width; ++j) {
+            int index = i * width + j;
+            if (terrainGrid[index] == Win) {
+                return { j, i };
+            }
+        }
+    }
+    return { -1, -1 };
+}
+
 
 void Map::SetPlayerPos(int x, int y) {
     if (x < 0 || x >= width || y < 0 || y >= height) {

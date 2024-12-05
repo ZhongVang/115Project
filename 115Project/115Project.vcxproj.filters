@@ -70,5 +70,8 @@
     <Text Include="Map2.txt">
       <Filter>Resource Files\Maps</Filter>
     </Text>
+    <Text Include="Map3.txt">
+      <Filter>Resource Files\Maps</Filter>
+    </Text>
   </ItemGroup>
 </Project>

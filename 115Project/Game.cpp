@@ -30,11 +30,13 @@ int main() {
         else if (mapnum == 2) {
             filename = "Map2.txt";
         }
+        else if (mapnum == 3) {
+            filename = "Map3.txt";
+        }
 
         // Initialize map and load the selected map
         Map map(0, 0);
         map.Load(filename);
-        map.Display();
 
         // Initialize the graph and convert the map to graph representation
         Graph graph(map.GetWidth() * map.GetHeight());
@@ -44,66 +46,47 @@ int main() {
         Player player(map.GetPlayerX(), map.GetPlayerY(), map);
         Enemy enemy(map.GetEnemyX(), map.GetEnemyY(), map, graph);
 
-        // Display game instructions
-        DisplayInstructions();
-
+        bool validMove = true;
         bool gameOver = false;
 
         while (!gameOver) {
             system("cls");
             DisplayInstructions();
+
+            // Update and display the map with current player and enemy positions
             map.SetPlayerPos(player.GetX(), player.GetY());
             map.SetEnemyPos(enemy.GetX(), enemy.GetY());
             map.Display();
 
-            // Check if the player reached the 'O' (winning) square
-            if (map.GetTerrain(player.GetX(), player.GetY()) == 'O') {
-                cout << "Congratulations! You won the game!" << endl;
+
+            bool moveSuccess = false; 
+            char move;
+            do {
+                cout << "Enter your move (w/a/s/d): ";
+                cin >> move;
+                moveSuccess = player.Move(move, enemy, gameOver);
+                if (gameOver) {
+                    exit(0);
+                }
+                if (!moveSuccess) {
+                    cout << "Invalid move. Try again.\n";
+                }
+            } while (!moveSuccess);
+
+            if (map.Collision()) {
+                cout << "Game Over! The enemy caught you!" << endl;
                 gameOver = true;
-                break; // Exit the loop since the player won
             }
+            // Get enemy movement delay
+            enemy.Move(player.GetX(), player.GetY(), graph);
 
             // Check for collision
             if (map.Collision()) {
                 cout << "Game Over! The enemy caught you!" << endl;
-                break;
+                gameOver = true;
             }
 
-            // Get enemy movement delay
-            int enemyMoveDelay = enemy.Move(player.GetX(), player.GetY(), graph);
-
-            // Allow player to make moves while the enemy "waits"
-            int remainingTime = enemyMoveDelay;
-            while (remainingTime > 0 && !gameOver) {
-                cout << "Enter your move (w/a/s/d): ";
-                char move;
-                cin >> move;
-
-                // Attempt the player's move, passing enemy object to check proximity for Secret Terrain
-                bool moveSuccess = player.Move(move, remainingTime, enemy);
-
-                if (moveSuccess) {
-                    // Deduct move time from the remaining delay
-                    int moveCost = map.GetCost(player.GetX(), player.GetY()) * BASE_TIME;
-                    remainingTime -= moveCost;
-
-                    // Check if the player reached the 'O' square again after moving
-                    if (map.GetTerrain(player.GetX(), player.GetY()) == 'O') {
-                        cout << "Congratulations! You won the game!" << endl;
-                        gameOver = true; // End the game loop
-                        break; // Exit the loop since the player won
-                    }
-
-                    // Check for collision after the move
-                    if (map.Collision()) {
-                        cout << "Game Over! The enemy caught you!" << endl;
-                        gameOver = true; // End the game loop
-                    }
-                }
-                else {
-                    cout << "Invalid move. Try again.\n";
-                }
-            }
+            this_thread::sleep_for(chrono::milliseconds(500));
         }
 
     }

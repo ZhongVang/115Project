@@ -14,7 +14,7 @@ void Player::Move(int newX, int newY) {
     SetPos(newX, newY);
 }
 
-bool Player::Move(char direction, int& remainingTime, const Enemy& enemy) {
+bool Player::Move(char direction, const Enemy& enemy, bool & gameOver) {
     int newX = x, newY = y;
 
     // Determine new coordinates based on the direction
@@ -33,60 +33,25 @@ bool Player::Move(char direction, int& remainingTime, const Enemy& enemy) {
         return false;
     }
 
-    // Get terrain cost of the destination cell
-    int moveCost = map.GetCost(newX, newY) * BASE_TIME;
-
-    // Check if the player is attempting to move to the secret path
-    pair<int, int> secretPath = map.GetSecretPos();
-    if (newX == secretPath.first && newY == secretPath.second) {
-        if (IsValidMove(newX, newY)) {
-            SetPos(newX, newY);  // Update the player's position after teleportation
-            remainingTime -= moveCost;  // Deduct time for the teleportation move
-            cout << "Player teleported to: (" << newX << ", " << newY << ")" << endl;
-            return true;  // Exit the move after teleportation
-        }
-        else {
-            cout << "Teleportation move is out of bounds!\n";
-            return false;  // Teleport failed, invalid position
-        }
-    }
-
     // Check if the player is adjacent to the enemy and trying to move into the enemy's cell
-    if (IsAdjToEnemy(enemy) && newX == enemy.GetX() && newY == enemy.GetY()) {
+    if (newX == enemy.GetX() && newY == enemy.GetY()) {
+        SetPos(newX, newY);
         cout << "The enemy is in that direction! You lose!" << endl;
-        GameOver();  // Call your game over logic here
+        gameOver = true;
+        return true;
+    }
+    pair<int, int> win = map.GetWinPos();
+    if (win.first != -1 && newX == win.first && newY == win.second) {
+        SetPos(newX, newY);
+        cout << "Congratulations! You reached the winning square!" << endl;
+        gameOver = true;
         return false;
     }
 
-    // Check if the player has enough remaining time for this move
-    if (moveCost > remainingTime) {
-        cout << "Not enough time for this move.\n";
-        return false;
-    }
-    cout << "Player attempting move to: (" << newX << ", " << newY << ")\n";
-
-    // Update the player's position and reduce the remaining time
+    cout << "Player moves to: (" << newX << ", " << newY << ")\n";
     SetPos(newX, newY);
-    remainingTime -= moveCost;
-
-    cout << "Player moved to: (" << newX << ", " << newY << ") with " << remainingTime << "ms left.\n";
     return true;
 }
-
-
-
-bool Player::IsAdjToEnemy(const Enemy& enemy) const {
-    // Check if the player is adjacent to the enemy (8 directions)
-    return (abs(x - enemy.GetX()) <= 1 && abs(y - enemy.GetY()) <= 1);
-}
-
-void Player::GameOver() {
-    // Game over logic
-    cout << "Game Over!" << endl;
-    // Perform any necessary cleanup or exit operations here
-    exit(0);  // Exit the game
-}
-
 
 bool Player::IsValidMove(int newX, int newY) const {
     if (newX < 0 || newX >= map.GetWidth() || newY < 0 || newY >= map.GetHeight()) {

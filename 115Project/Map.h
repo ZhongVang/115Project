@@ -26,6 +26,7 @@ public:
 	int GetWidth()const;
 	int GetHeight()const;
 	std::pair<int, int> GetSecretPos() const;
+	std::pair<int, int> GetWinPos() const;
 	void Load(const std::string& filename);
 	int GetCost(int x, int y) const;
 	int Terrain2Char(Terrain terrain) const;
