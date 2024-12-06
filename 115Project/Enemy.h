@@ -8,4 +8,5 @@ public:
     void Move(int newX, int newY) override;
     void Move(int playerX, int playerY, const Graph& graph);
     bool IsValidMove(int newX, int newY)const override;
+    void Roam();
 };
