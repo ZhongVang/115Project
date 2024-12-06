@@ -2,7 +2,6 @@
 #include "Graph.h"
 #include "Player.h"
 #include "Enemy.h"
-#include "Constant.h"
 #include <iostream>
 #include <string>
 #include <chrono>

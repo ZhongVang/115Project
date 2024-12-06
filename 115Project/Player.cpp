@@ -1,6 +1,5 @@
 #include "Player.h"
 #include "Map.h"  
-#include "Constant.h"
 #include <thread>
 #include <iostream>
 #include <chrono>
