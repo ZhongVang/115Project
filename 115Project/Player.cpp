@@ -22,13 +22,12 @@ int Player::Move(char direction, const Enemy& enemy, bool & gameOver) {
     else if (direction == 'a') newX -= 1;
     else if (direction == 'd') newX += 1;
     else {
-        cout << "Invalid input. Use w/a/s/d." << endl;
+        cout << "Invalid input. Use w/a/s/d, or space." << endl;
         return -1;
     }
 
     // Validate the move (check if the new position is valid)
     if (!IsValidMove(newX, newY)) {
-        cout << "Move is invalid! Try again." << endl;
         return -1;
     }
 

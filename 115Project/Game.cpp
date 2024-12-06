@@ -7,6 +7,7 @@
 #include <chrono>
 #include <thread>
 #include <cstdlib>
+#include <conio.h>
 using namespace std;
 
 void DisplayInstructions() {
@@ -20,9 +21,10 @@ void DisplayInstructions() {
 int main() {
     try {
         string filename;
-        int mapnum;
+        int mapnum = 0;
         cout << "Enter the map number: ";
-        cin >> mapnum;
+        while (!_kbhit()) {}
+        mapnum = _getch() - '0';
         if (mapnum == 1) {
             filename = "Map1.txt";
         }
@@ -31,6 +33,12 @@ int main() {
         }
         else if (mapnum == 3) {
             filename = "Map3.txt";
+        }
+        else if (mapnum == 4) {
+            filename = "Map4.txt";
+        }
+        else{
+            filename = "Map5.txt";
         }
 
         // Initialize map and load the selected map
@@ -46,10 +54,9 @@ int main() {
         Enemy enemy(map.GetEnemyX(), map.GetEnemyY(), map, graph);
 
         bool gameOver = false;
-
+        
         while (!gameOver) {
-            // Display the map and instructions before the player makes a move
-           // system("cls");  // Clear terminal only before displaying instructions/map
+            //system("cls");  // Clear terminal before displaying instructions/map
             DisplayInstructions();
 
             // Update and display the map with current player and enemy positions
@@ -57,33 +64,45 @@ int main() {
             map.SetEnemyPos(enemy.GetX(), enemy.GetY());
             map.Display();
 
-            bool moveSuccess = false;
             char move;
-            cout << "Enter your move (w/a/s/d): " << endl;
-            cin >> move;
-            int playerMoveCost = player.Move(move, enemy, gameOver);
-            if (playerMoveCost < 0) {
-                while (playerMoveCost < 0) {
-                    cin >> move;
-                    playerMoveCost = player.Move(move, enemy, gameOver);
+            int playerMoveCost = 0;
+
+            while (true) {
+                cout << "Enter your move (w/a/s/d, or space): " << endl;
+
+                // Wait until a key is pressed
+                while (!_kbhit()) {}
+
+                move = _getch();
+
+                // Try to make the move
+                playerMoveCost = player.Move(move, enemy, gameOver);
+
+                if (playerMoveCost >= 0) {
+                    break;  // Exit loop once a valid move is successful
+                }
+                else {
+                    cout << "Move is invalid! Try again." << endl;
                 }
             }
+
             if (gameOver) {
                 exit(0);
             }
-
-            // After player moves, allow the enemy to move
+            map.SetPlayerPos(player.GetX(), player.GetY());
             enemy.Move(player.GetX(), player.GetY(), graph, playerMoveCost);
+            map.SetEnemyPos(enemy.GetX(), enemy.GetY());
 
-            // Check for collision after enemy moves
             if (map.Collision()) {
+                system("cls");
+                map.Display();
                 cout << "Game Over! The enemy caught you!" << endl;
                 gameOver = true;
             }
 
-            // Sleep for a short period before waiting for the next player move (if desired)
             this_thread::sleep_for(chrono::milliseconds(1000));
         }
+
 
     }
     catch (const exception& e) {

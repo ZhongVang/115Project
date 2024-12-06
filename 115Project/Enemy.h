@@ -9,4 +9,5 @@ public:
     void Move(int playerX, int playerY, const Graph& graph, int playerMoveCost);
     bool IsValidMove(int newX, int newY)const override;
     void Roam();
+    void ForceMove(int playerX, int playerY, const Graph& graph);
 };

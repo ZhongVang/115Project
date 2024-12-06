@@ -16,6 +16,7 @@ void Enemy::Move(int newX, int newY) {
     SetPos(newX, newY);
 }
 
+
 void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCost) {
     // Calculate Manhattan distance between enemy and player
     int distance = abs(playerX - x) + abs(playerY - y);
@@ -41,7 +42,7 @@ void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCos
         int costUsed = 0;
 
         // Trace the path from enemy to player
-        while (costUsed < playerMoveCost && currentVertex != playerVertex) {
+        while (costUsed <= playerMoveCost && currentVertex != playerVertex) {
             int nextVertex = pred[currentVertex];
             int nextX = nextVertex / map.GetWidth();
             int nextY = nextVertex % map.GetWidth();
@@ -58,13 +59,50 @@ void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCos
                 cout << "Enemy moved to (" << nextX << ", " << nextY << ") " << endl;
                 SetPos(nextX, nextY);
                 costUsed += map.GetCost(nextX, nextY);
+                if (costUsed == playerMoveCost) costUsed == INT_MAX;
                 currentVertex = nextVertex;
+            }
+            else {
+                currentVertex = playerVertex;
             }
         }
 
         delete[] dist;
         delete[] pred;
     }
+}
+
+void Enemy::ForceMove(int playerX, int playerY, const Graph& graph) {
+    // Player is within detection range, use Dijkstra's algorithm
+    int playerVertex = playerX * map.GetWidth() + playerY;
+    int enemyVertex = x * map.GetWidth() + y;
+    int numVertex = graph.GetNumVertex();
+
+    // Run Dijkstra's algorithm to find the shortest path to the player
+    int* dist = new int[numVertex];
+    int* pred = new int[numVertex];
+    graph.Dijkstra(playerVertex, dist, pred);
+
+    int currentVertex = enemyVertex;
+    while (currentVertex != playerVertex) {
+        int nextVertex = pred[currentVertex];
+
+        int nextX = nextVertex / map.GetWidth();
+        int nextY = nextVertex % map.GetWidth();
+
+        // Ensure we avoid secret and wall terrain
+        if (map.GetTerrain(nextX, nextY) == Wall || map.GetTerrain(nextX, nextY) == Secret) {
+            cout << "Path blocked! Enemy cannot pass through walls or secret terrain." << endl;
+            break;
+        }
+
+        // Move to the next cell on the path
+        SetPos(nextX, nextY);
+        currentVertex = nextVertex;
+    }
+
+    delete[] dist;
+    delete[] pred;
 }
 
 bool Enemy::IsValidMove(int newX, int newY) const {
