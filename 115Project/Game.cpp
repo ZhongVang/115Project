@@ -46,11 +46,11 @@ int main() {
         Player player(map.GetPlayerX(), map.GetPlayerY(), map);
         Enemy enemy(map.GetEnemyX(), map.GetEnemyY(), map, graph);
 
-        bool validMove = true;
         bool gameOver = false;
 
         while (!gameOver) {
-            system("cls");
+            // Display the map and instructions before the player makes a move
+           // system("cls");  // Clear terminal only before displaying instructions/map
             DisplayInstructions();
 
             // Update and display the map with current player and enemy positions
@@ -58,35 +58,32 @@ int main() {
             map.SetEnemyPos(enemy.GetX(), enemy.GetY());
             map.Display();
 
-
-            bool moveSuccess = false; 
+            bool moveSuccess = false;
             char move;
-            do {
-                cout << "Enter your move (w/a/s/d): ";
-                cin >> move;
-                moveSuccess = player.Move(move, enemy, gameOver);
-                if (gameOver) {
-                    exit(0);
+            cout << "Enter your move (w/a/s/d): " << endl;
+            cin >> move;
+            int playerMoveCost = player.Move(move, enemy, gameOver);
+            if (playerMoveCost < 0) {
+                while (playerMoveCost < 0) {
+                    cin >> move;
+                    playerMoveCost = player.Move(move, enemy, gameOver);
                 }
-                if (!moveSuccess) {
-                    cout << "Invalid move. Try again.\n";
-                }
-            } while (!moveSuccess);
+            }
+            if (gameOver) {
+                exit(0);
+            }
 
+            // After player moves, allow the enemy to move
+            enemy.Move(player.GetX(), player.GetY(), graph, playerMoveCost);
+
+            // Check for collision after enemy moves
             if (map.Collision()) {
                 cout << "Game Over! The enemy caught you!" << endl;
                 gameOver = true;
             }
-            // Get enemy movement delay
-            enemy.Move(player.GetX(), player.GetY(), graph);
 
-            // Check for collision
-            if (map.Collision()) {
-                cout << "Game Over! The enemy caught you!" << endl;
-                gameOver = true;
-            }
-
-            /*this_thread::sleep_for(chrono::milliseconds(400));*/
+            // Sleep for a short period before waiting for the next player move (if desired)
+            this_thread::sleep_for(chrono::milliseconds(1000));
         }
 
     }

@@ -14,7 +14,7 @@ void Player::Move(int newX, int newY) {
     SetPos(newX, newY);
 }
 
-bool Player::Move(char direction, const Enemy& enemy, bool & gameOver) {
+int Player::Move(char direction, const Enemy& enemy, bool & gameOver) {
     int newX = x, newY = y;
 
     // Determine new coordinates based on the direction
@@ -23,14 +23,14 @@ bool Player::Move(char direction, const Enemy& enemy, bool & gameOver) {
     else if (direction == 'a') newX -= 1;
     else if (direction == 'd') newX += 1;
     else {
-        cout << "Invalid input. Use w/a/s/d.\n";
-        return false;
+        cout << "Invalid input. Use w/a/s/d." << endl;
+        return -1;
     }
 
     // Validate the move (check if the new position is valid)
     if (!IsValidMove(newX, newY)) {
-        cout << "Move is invalid!\n";
-        return false;
+        cout << "Move is invalid! Try again." << endl;
+        return -1;
     }
 
     // Check if the player is adjacent to the enemy and trying to move into the enemy's cell
@@ -38,19 +38,19 @@ bool Player::Move(char direction, const Enemy& enemy, bool & gameOver) {
         SetPos(newX, newY);
         cout << "The enemy is in that direction! You lose!" << endl;
         gameOver = true;
-        return true;
+        return 0;
     }
     pair<int, int> win = map.GetWinPos();
     if (win.first != -1 && newX == win.first && newY == win.second) {
         SetPos(newX, newY);
         cout << "Congratulations! You reached the winning square!" << endl;
         gameOver = true;
-        return false;
+        return 0;
     }
 
-    cout << "Player moves to: (" << newX << ", " << newY << ")\n";
+    cout << "Player moves to: (" << newX << ", " << newY << ") with cost " << map.GetCost(newX, newY) << endl;
     SetPos(newX, newY);
-    return true;
+    return map.GetCost(newX, newY);
 }
 
 bool Player::IsValidMove(int newX, int newY) const {

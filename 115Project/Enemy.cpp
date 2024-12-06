@@ -17,12 +17,13 @@ void Enemy::Move(int newX, int newY) {
     SetPos(newX, newY);
 }
 
-void Enemy::Move(int playerX, int playerY, const Graph& graph) {
+void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCost) {
     // Calculate Manhattan distance between enemy and player
     int distance = abs(playerX - x) + abs(playerY - y);
-
-    if (distance <= 5) {
-        if (distance < 1) {
+    if (distance > 5 || map.GetTerrain(playerX, playerY) == Secret) {
+        Roam();
+    } else if (distance <= 5) {
+        if (distance == 1) {
             SetPos(playerX, playerY);
             return;
         }
@@ -38,28 +39,32 @@ void Enemy::Move(int playerX, int playerY, const Graph& graph) {
         graph.Dijkstra(playerVertex, dist, pred);
 
         int currentVertex = enemyVertex;
+        int costUsed = 0;
 
-        // Calculate the terrain cost of the first cell the enemy moves into
-        int nextVertex = pred[currentVertex];
-        int nextX = nextVertex / map.GetWidth();
-        int nextY = nextVertex % map.GetWidth();
+        // Trace the path from enemy to player
+        while (costUsed < playerMoveCost && currentVertex != playerVertex) {
+            int nextVertex = pred[currentVertex];
+            int nextX = nextVertex / map.GetWidth();
+            int nextY = nextVertex % map.GetWidth();
 
-        // Enemy moves, update its position
-        if (IsValidMove(nextX, nextY)) {
-            SetPos(nextX, nextY);
-            currentVertex = nextVertex;
-            cout << "Enemy moved to: (" << nextX << ", " << nextY << ")" << endl;
-        }
-        else {
-            Roam();
+            // Check if the next move is to a "Secret" terrain
+            if (map.GetTerrain(nextX, nextY) == Secret) {
+                Roam();
+                delete[] dist;
+                delete[] pred;
+                return;
+            }
+
+            if (IsValidMove(nextX, nextY) && costUsed + map.GetCost(nextX, nextY) <= playerMoveCost) {
+                cout << "Enemy moved to (" << nextX << ", " << nextY << ") " << endl;
+                SetPos(nextX, nextY);
+                costUsed += map.GetCost(nextX, nextY);
+                currentVertex = nextVertex;
+            }
         }
 
         delete[] dist;
         delete[] pred;
-
-    }
-    else {
-        Roam();
     }
 }
 
@@ -112,7 +117,7 @@ void Enemy::Roam() {
         int newY = validMoves[randomIndex][1];
 
         SetPos(newX, newY);
-        cout << "Enemy roamed to: (" << newX << ", " << newY << ")" << endl;
+        cout << "Enemy moved to: (" << newX << ", " << newY << ")" << endl;
 
     }
     for (int i = 0; i < 4; ++i) {
