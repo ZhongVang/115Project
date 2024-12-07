@@ -59,7 +59,7 @@ void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCos
                 cout << "Enemy moved to (" << nextX << ", " << nextY << ") " << endl;
                 SetPos(nextX, nextY);
                 costUsed += map.GetCost(nextX, nextY);
-                if (costUsed == playerMoveCost) costUsed == INT_MAX;
+                if (costUsed == playerMoveCost) costUsed = INT_MAX;
                 currentVertex = nextVertex;
             }
             else {
@@ -118,7 +118,7 @@ bool Enemy::IsValidMove(int newX, int newY) const {
 
 void Enemy::Roam() {
     // Player is out of range, roam randomly
-    srand(time(0));  // Seed random number generator
+    srand(static_cast<unsigned int>(time(0)));  // Seed random number generator
 
     // Define possible moves (dx, dy) in a static array
     const int possibleMoves[4][2] = {

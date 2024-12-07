@@ -13,7 +13,7 @@ void Player::Move(int newX, int newY) {
     SetPos(newX, newY);
 }
 
-int Player::Move(char direction, const Enemy& enemy, bool & gameOver) {
+int Player::Move(char direction, const Enemy& enemy1, const Enemy& enemy2, bool & gameOver) {
     int newX = x, newY = y;
 
     // Determine new coordinates based on the direction

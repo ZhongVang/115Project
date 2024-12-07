@@ -10,7 +10,7 @@
 #include <conio.h>
 using namespace std;
 
-void DisplayInstructions() {
+static void DisplayInstructions() {
     cout << "Welcome to the 2D Shortest Path Game!\n";
     cout << "Controls: Use 'w', 'a', 's', 'd' to move the player.\n";
     cout << "Goal: Avoid the enemy and navigate the map!\n";
@@ -51,7 +51,8 @@ int main() {
 
         // Initialize player and enemy
         Player player(map.GetPlayerX(), map.GetPlayerY(), map);
-        Enemy enemy(map.GetEnemyX(), map.GetEnemyY(), map, graph);
+        Enemy enemy1(map.GetEnemyX(0), map.GetEnemyY(0), map, graph);
+        Enemy enemy2(map.GetEnemyX(1), map.GetEnemyY(1), map, graph);
 
         bool gameOver = false;
         
@@ -61,7 +62,8 @@ int main() {
 
             // Update and display the map with current player and enemy positions
             map.SetPlayerPos(player.GetX(), player.GetY());
-            map.SetEnemyPos(enemy.GetX(), enemy.GetY());
+            map.SetEnemyPos(0, enemy1.GetX(), enemy1.GetY());
+            map.SetEnemyPos(1, enemy2.GetX(), enemy2.GetY());
             map.Display();
 
             char move;
@@ -72,11 +74,10 @@ int main() {
 
                 // Wait until a key is pressed
                 while (!_kbhit()) {}
-
                 move = _getch();
 
                 // Try to make the move
-                playerMoveCost = player.Move(move, enemy, gameOver);
+                playerMoveCost = player.Move(move, enemy1, enemy2, gameOver);
 
                 if (playerMoveCost >= 0) {
                     break;  // Exit loop once a valid move is successful
@@ -90,8 +91,10 @@ int main() {
                 exit(0);
             }
             map.SetPlayerPos(player.GetX(), player.GetY());
-            enemy.Move(player.GetX(), player.GetY(), graph, playerMoveCost);
-            map.SetEnemyPos(enemy.GetX(), enemy.GetY());
+            enemy1.Move(player.GetX(), player.GetY(), graph, playerMoveCost);
+            enemy2.Move(player.GetX(), player.GetY(), graph, playerMoveCost);
+            map.SetEnemyPos(0, enemy1.GetX(), enemy1.GetY());
+            map.SetEnemyPos(1, enemy2.GetX(), enemy2.GetY());
 
             if (map.Collision()) {
                 system("cls");

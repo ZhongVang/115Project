@@ -15,7 +15,9 @@ class Map {
 private:
 	int width, height;
 	Terrain* terrainGrid;
-	int playerX, playerY, enemyX, enemyY;
+	int playerX, playerY;
+	int enemyX[2];
+	int enemyY[2];
 
 public:
 	Map(int w, int h); // Constructor
@@ -31,11 +33,11 @@ public:
 	int GetCost(int x, int y) const;
 	int Terrain2Char(Terrain terrain) const;
 	void SetPlayerPos(int x, int y);
-	void SetEnemyPos(int x, int y);
+	void SetEnemyPos(int index, int x, int y);
 	bool Collision()const;
-	void Display();
+	void Display() const;
 	int GetPlayerX()const;
 	int GetPlayerY()const;
-	int GetEnemyX()const;
-	int GetEnemyY()const;
+	int GetEnemyX(int index)const;
+	int GetEnemyY(int index)const;
 };
