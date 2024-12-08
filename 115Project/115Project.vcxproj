@@ -144,8 +144,8 @@
     <ClInclude Include="PrioQ.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="Map1.txt" />
     <Text Include="Map2.txt" />
+    <Text Include="Map1.txt" />
     <Text Include="Map3.txt" />
     <Text Include="Map4.txt" />
     <Text Include="Map5.txt" />

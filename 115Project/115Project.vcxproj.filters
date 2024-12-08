@@ -61,10 +61,10 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="Map1.txt">
+    <Text Include="Map2.txt">
       <Filter>Resource Files\Maps</Filter>
     </Text>
-    <Text Include="Map2.txt">
+    <Text Include="Map1.txt">
       <Filter>Resource Files\Maps</Filter>
     </Text>
     <Text Include="Map3.txt">

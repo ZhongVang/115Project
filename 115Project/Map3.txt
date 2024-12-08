@@ -1,11 +1,16 @@
-9 10
-WWWWWWWWW
-WE      W
-W GGGGG W
-W GGGGG W
-W GGGGG W
-W GGGGG W
-W GGGGG W
-W GGGGG W
-W      PW
-WWWWWWWWW
+15 15
+WWWWWWWWWWWWWWW
+W     W  G    W
+W PGSW   GG E W
+W  G          W
+W GSG  G      W
+WW  SSGGG     W
+W W  GGG   GG W
+W   GG O GG   W
+W      GGG    W
+W G   GGG     W
+WGG    G  GG  W
+W         G   W
+W E  GGGG G   W
+W G   GG      W
+WWWWWWWWWWWWWWW

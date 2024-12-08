@@ -57,7 +57,6 @@ void Graph::convertM2G(const Map& map) {
                         int neighbor = nRow * width + nCol;
                         int weight = map.GetCost(nRow, nCol);
                         InsertEdge(currVer, neighbor, weight);
-                        InsertEdge(neighbor, currVer, weight);  
                     }
                 }
             }

@@ -1,21 +1,11 @@
-19 20
-WWWWWWWWWWWWWWWWWWW
-WGGGGGGGGGGGGGGGGGW
-WG   G G O GGGGGGGW
-WG   G G      GGGGW
-WG   G W      GGGGW
-WG  G         GGGGW
-WG  W         GSSGW
-WG            WGGGW
-WGGG          GGGGW
-WG     E     EWGGGW
-WG            GGGGW
-WGGGW        GWGGGW
-WG  WG  G     GGGGW
-WG  WGGG      WGGGW
-WG  WGGG      GSSGW
-WGW W            GW
-WG       P       GW
-WG               GW
-WGGGGGGGGGGGGGGGGGW
-WWWWWWWWWWWWWWWWWWW
+9 10
+WWWWWWWWW
+WP    W W
+W  GGG GW
+W WS G  W
+WSG     W
+W  G  E W
+WG   S GW
+W E     W
+WG     OW
+WWWWWWWWW
