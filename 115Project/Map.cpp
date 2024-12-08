@@ -137,22 +137,35 @@ void Map::Display() const {
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             if (x == enemyX[0] && y == enemyY[0]) {
-                cout << "E "; 
+                cout << "\xF0\x9F\x91\xAE"; 
             }
             else if (x == enemyX[1] && y == enemyY[1]) {
-                cout << "E ";  
+                cout << "\xF0\x9F\x91\xAE";  
             }
             else if (x == playerX && y == playerY) {
-                cout << "P ";
+                cout << "\xF0\x9F\xA6\xB9";
+            }
+            else if (GetTerrain(x, y) == Wall) {
+                cout << "\xF0\x9F\xA7\xB1";
+            }
+            else if (GetTerrain(x, y) == Secret) {
+                cout << "\xF0\x9F\x8C\xAB ";
+            }
+            else if (GetTerrain(x, y) == Grass) {
+                cout << "\xF0\x9F\x8C\xBF";
+            }
+            else if (GetTerrain(x, y) == Win) {
+                cout << "\xF0\x9F\x9A\x81";
             }
             else {
-                char terrainChar = Terrain2Char(GetTerrain(x, y));
-                cout << terrainChar << " "; 
+                char terrChar = Terrain2Char(GetTerrain(x, y));
+                cout << terrChar << " ";
             }
+
         }
         cout << endl;
     }
-    cout << "\n-------------------------------------------------\n";
+    cout << "-------------------------------------------------\n";
 }
 
 pair<int, int> Map::GetSecretPos() const {

@@ -34,19 +34,19 @@ int Player::Move(char direction, const Enemy& enemy1, const Enemy& enemy2, bool 
     // Check if the player is adjacent to the enemy and trying to move into the enemy's cell
     if ((newX == enemy1.GetX() && newY == enemy1.GetY()) || (newX == enemy2.GetX() && newY == enemy2.GetY())) {
         SetPos(newX, newY);
-        cout << "The enemy is in that direction! You lose!" << endl;
+        cout << "The officers is in that direction! You lose!" << endl;
         gameOver = true;
         return 0;
     }
     pair<int, int> win = map.GetWinPos();
     if (win.first != -1 && newX == win.first && newY == win.second) {
         SetPos(newX, newY);
-        cout << "Congratulations! You reached the winning square!" << endl;
+        cout << "Congratulations! You got away with the money!" << endl;
         gameOver = true;
         return 0;
     }
 
-    cout << "Player moves to: (" << newX << ", " << newY << ") with cost " << map.GetCost(newX, newY) << endl;
+    cout << "Player moves to: (" << newX << ", " << newY << ")" << endl;
     SetPos(newX, newY);
     return map.GetCost(newX, newY);
 }

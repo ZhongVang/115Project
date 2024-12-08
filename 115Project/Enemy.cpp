@@ -57,7 +57,7 @@ void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCos
 		}
 
 		if (IsValidMove(nextX, nextY) && costUsed + map.GetCost(nextX, nextY) <= playerMoveCost) {
-			cout << "Enemy moved to (" << nextX << ", " << nextY << ") " << endl;
+			cout << "Officer moved to (" << nextX << ", " << nextY << ") " << endl;
 			SetPos(nextX, nextY);
 			costUsed += map.GetCost(nextX, nextY);
 			if (costUsed == playerMoveCost) costUsed = INT_MAX;
@@ -89,7 +89,7 @@ void Enemy::ForceMove(int playerX, int playerY, const Graph& graph) {
 
 	// Ensure we avoid secret and wall terrain
 	if (IsValidMove(nextX, nextY)) {
-		cout << "Enemy moved to (" << nextX << ", " << nextY << ") " << endl;
+		cout << "Officer moved to (" << nextX << ", " << nextY << ") " << endl;
 		SetPos(nextX, nextY);
 	}
 
@@ -148,7 +148,7 @@ void Enemy::Roam() {
 		int newY = validMoves[randomIndex][1];
 
 		SetPos(newX, newY);
-		cout << "Enemy moved to: (" << newX << ", " << newY << ")" << endl;
+		cout << "Officer moved to: (" << newX << ", " << newY << ")" << endl;
 
 	}
 	for (int i = 0; i < 4; ++i) {

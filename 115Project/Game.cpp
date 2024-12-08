@@ -1,4 +1,4 @@
-#include "Map.h"
+﻿#include "Map.h"
 #include "Graph.h"
 #include "Player.h"
 #include "Enemy.h"
@@ -8,14 +8,16 @@
 #include <thread>
 #include <cstdlib>
 #include <conio.h>
+#include <Windows.h>
 using namespace std;
 
 static void DisplayInstructions() {
-    cout << "Welcome to the 2D Shortest Path Game!\n";
-    cout << "Controls: Use 'w', 'a', 's', 'd' to move the player.\n";
-    cout << "Goal: Avoid the enemy and navigate the map!\n";
-    cout << "Game ends if the enemy reaches the player's position.\n";
-    cout << "\n-------------------------------------------------\n";
+    cout << "You just robbed a bank, you've got to get out!" << endl;
+    cout << "*The Officers will see you, don't get too close*" << endl;
+    cout << "*Grass takes longer to get through, move wisely*" << endl;
+    cout << "*Use the fog to your advantage and get to that plane!*" << endl;
+    cout << "Controls: W/A/S/D/SPACE | Goal: GET TO THE GET-AWAY PLANE" << endl;
+    cout << "-------------------------------------------------" << endl;
 }
 
 static void HandleCollision(Map& map, bool& gameOver) {
@@ -23,12 +25,13 @@ static void HandleCollision(Map& map, bool& gameOver) {
         system("cls");
         DisplayInstructions();
         map.Display();
-        cout << "Game Over! The enemy caught you!" << endl;
+        cout << "Game Over! You're under ARREST!" << endl;
         gameOver = true;
     }
 }
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
     try {
         string filename;
         int mapnum;
@@ -72,7 +75,7 @@ int main() {
             char move;
             int playerMoveCost = 0;
 
-            //system("cls");
+            system("cls");
             DisplayInstructions();
 
             map.SetPlayerPos(player.GetX(), player.GetY());
@@ -119,7 +122,7 @@ int main() {
                         HandleCollision(map, gameOver);
                     }
                     else {
-                        cout << "Move is invalid, try again." << endl;
+                        cout << "What're you thinking?! You're running outta time!" << endl;
                     }
                 }
                 // Check collision after enemies move as well
