@@ -5,7 +5,7 @@
 #include <stdexcept>
 using namespace std;
 
-Graph::Graph(int num) {
+Graph::Graph(int num) { // Constructor
     if (num <= 0) {
         throw invalid_argument("Number of vertices must be positive");
     }
@@ -16,7 +16,7 @@ Graph::Graph(int num) {
     }
 }
 
-Graph::~Graph() {
+Graph::~Graph() { // Destructor
     for (int i = 0; i < numVertex; ++i) {
         Edge* current = adjList[i];
         while (current) {
@@ -28,7 +28,7 @@ Graph::~Graph() {
     delete[] adjList;
 }
 
-void Graph::InsertEdge(int u, int v, int w) {
+void Graph::InsertEdge(int u, int v, int w) { // Insert edge between vertices
     if (u < 0 || u >= numVertex || v < 0 || v >= numVertex) {
         throw invalid_argument("Invalid vertex index");
     }
@@ -38,7 +38,7 @@ void Graph::InsertEdge(int u, int v, int w) {
     adjList[v] = reverseEdge;
 }
 
-void Graph::convertM2G(const Map& map) {
+void Graph::convertM2G(const Map& map) { // Converting Map dimensions to Graph
     int width = map.GetWidth();
     int height = map.GetHeight();
 
@@ -64,6 +64,7 @@ void Graph::convertM2G(const Map& map) {
     }
 }
 
+// Shortest Path algorithm
 void Graph::Dijkstra(int src, int* dist, int* pred)const {
     if (src < 0 || src >= numVertex) {
         throw std::invalid_argument("Invalid source vertex");
@@ -94,6 +95,6 @@ void Graph::Dijkstra(int src, int* dist, int* pred)const {
     }
 }
 
-int Graph::GetNumVertex()const {
+int Graph::GetNumVertex()const { // Helper: Return numVertex
     return numVertex;
 }

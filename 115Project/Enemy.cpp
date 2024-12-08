@@ -1,40 +1,34 @@
 #include "Enemy.h"
 #include <iostream>
-#include <cmath>
-#include <ctime>
-#include <cstdlib>
-#include <chrono>
-#include <thread>
-
 using namespace std;
 
-Enemy::Enemy(int startX, int startY, const Map& mapRef, const Graph& graph)
+Enemy::Enemy(int startX, int startY, const Map& mapRef, const Graph& graph) // Constructor
 	: Unit(startX, startY, mapRef) {
 }
 
-void Enemy::Move(int newX, int newY) {
+void Enemy::Move(int newX, int newY) { // Just for overriding Unit class
 	SetPos(newX, newY);
 }
 
-
+// Move function
 void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCost) {
-	// Calculate Manhattan distance between enemy and player
+	// Calculate distance
 	int distance = abs(playerX - x) + abs(playerY - y);
-	if (distance > 8 || map.GetTerrain(playerX, playerY) == Secret) {
+	if (distance > 8 || map.GetTerrain(playerX, playerY) == Secret) { // Not tracking state
 		Roam();
 		return;
 	}
-	if (distance == 1) {
+	if (distance == 1) { // Enemy catches player
 		SetPos(playerX, playerY);
 		return;
 	}
 
-	// Player is within detection range, use Dijkstra's algorithm
+	// Calculate vertex positions
 	int playerVertex = playerX * map.GetWidth() + playerY;
 	int enemyVertex = x * map.GetWidth() + y;
-	int numVertex = graph.GetNumVertex();
 
-	// Run Dijkstra's algorithm to find the shortest path to the player
+	// Calculate shortest path
+	int numVertex = graph.GetNumVertex();
 	int* dist = new int[numVertex];
 	int* pred = new int[numVertex];
 	graph.Dijkstra(playerVertex, dist, pred);
@@ -55,7 +49,7 @@ void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCos
 			delete[] pred;
 			return;
 		}
-
+		// Check if move valid and Enemy cost + move < playerMoveCost
 		if (IsValidMove(nextX, nextY) && costUsed + map.GetCost(nextX, nextY) <= playerMoveCost) {
 			cout << "Officer moved to (" << nextX << ", " << nextY << ") " << endl;
 			SetPos(nextX, nextY);
@@ -72,13 +66,14 @@ void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCos
 	delete[] pred;
 }
 
+// If space is inputted
 void Enemy::ForceMove(int playerX, int playerY, const Graph& graph) {
-	// Player is within detection range, use Dijkstra's algorithm
+	// Calculate vertex positions
 	int playerVertex = playerX * map.GetWidth() + playerY;
 	int enemyVertex = x * map.GetWidth() + y;
-	int numVertex = graph.GetNumVertex();
 
-	// Run Dijkstra's algorithm to find the shortest path to the player
+	// Calculate shortest path
+	int numVertex = graph.GetNumVertex();
 	int* dist = new int[numVertex];
 	int* pred = new int[numVertex];
 	graph.Dijkstra(playerVertex, dist, pred);
@@ -97,7 +92,8 @@ void Enemy::ForceMove(int playerX, int playerY, const Graph& graph) {
 	delete[] pred;
 }
 
-bool Enemy::IsValidMove(int newX, int newY) const {
+// Helper: Check if next cell is Wall/Secret Terrain
+bool Enemy::IsValidMove(int newX, int newY) const { 
 	if (!Unit::IsValidMove(newX, newY)) {
 		return false;
 	}
@@ -110,11 +106,10 @@ bool Enemy::IsValidMove(int newX, int newY) const {
 	return true;
 }
 
-void Enemy::Roam() {
-	// Player is out of range, roam randomly
-	srand(static_cast<unsigned int>(time(0)));  // Seed random number generator
+void Enemy::Roam() { // Player is out of range, roam randomly
+	srand(static_cast<unsigned int>(time(0)));
 
-	// Define possible moves (dx, dy) in a static array
+	// Define possible moves
 	const int possibleMoves[4][2] = {
 		{0, -1},  // Up
 		{0, 1},   // Down
@@ -141,8 +136,8 @@ void Enemy::Roam() {
 		}
 	}
 
+	// Choose a random valid move
 	if (validMoveCount > 0) {
-		// Choose a random valid move
 		int randomIndex = rand() % validMoveCount;
 		int newX = validMoves[randomIndex][0];
 		int newY = validMoves[randomIndex][1];

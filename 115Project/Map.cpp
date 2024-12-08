@@ -3,41 +3,34 @@
 #include <stdexcept>
 using namespace std;
 
-Map::Map(int w, int h) {
+Map::Map(int w, int h) { // Constructor
 	width = w;
 	height = h;
     playerX = playerY = enemyX[0] = enemyY[0] = enemyX[1] = enemyY[1] = -1;
 	terrainGrid = new Terrain[width * height];
 }
 
-Map::~Map() {
+Map::~Map() { // Deconstructor
 	delete[] terrainGrid;
 }
 
-void Map::SetTerrain(int x, int y, int type) {
-	if (x < 0 || x >= width || y < 0 || y >= height) {
-		throw out_of_range("Invalid coordinates");
-	}
-	terrainGrid[y * width + x] = static_cast<Terrain>(type);
-}
-
-Terrain Map::GetTerrain(int x, int y) const {
-	if (x < 0 || x >= width || y < 0 || y >= height) {
+Terrain Map::GetTerrain(int x, int y) const { // Return Type of Terrain 
+	if (!WithinBounds(x,y)) {
 		throw out_of_range("Invalid coordinates");
 	}
 	return terrainGrid[y * width + x];
 }
 
-int Map::GetWidth() const {
+int Map::GetWidth() const { // Return width
 	return width;
 }
 
-int Map::GetHeight() const {
+int Map::GetHeight() const { // Return height
 	return height;
 }
 
-bool Map::IsPassable(int x, int y) const {
-    if (x < 0 || x >= width || y < 0 || y >= height) {
+bool Map::IsPassable(int x, int y) const { // Checks if cell is within bounds
+    if (!WithinBounds(x, y)) {
         cout << "Out of bounds!" << endl;
         return false;
     }
@@ -46,7 +39,7 @@ bool Map::IsPassable(int x, int y) const {
 }
 
 
-void Map::Load(const string& filename) {
+void Map::Load(const string& filename) { // Loading in txt file
     ifstream file(filename);
     if (!file) {
         throw runtime_error("Failed to open file.");
@@ -108,7 +101,7 @@ void Map::Load(const string& filename) {
 }
 
 
-int Map::GetCost(int x, int y) const {
+int Map::GetCost(int x, int y) const { // Return terrain cost of cell
     Terrain terrain = GetTerrain(x, y);
     switch (terrain) {
     case Wall: return INT_MAX;  
@@ -121,7 +114,7 @@ int Map::GetCost(int x, int y) const {
     }
 }
 
-int Map::Terrain2Char(Terrain terrain) const {
+int Map::Terrain2Char(Terrain terrain) const { // Convert Terrain type to character
     switch (terrain) {
     case Wall: return 'W';
     case Grass: return 'G';
@@ -133,7 +126,7 @@ int Map::Terrain2Char(Terrain terrain) const {
     }
 }
 
-void Map::Display() const {
+void Map::Display() const { // Display Map
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             if (x == enemyX[0] && y == enemyY[0]) {
@@ -168,19 +161,7 @@ void Map::Display() const {
     cout << "-------------------------------------------------\n";
 }
 
-pair<int, int> Map::GetSecretPos() const {
-    for (int i = 0; i < height; ++i) {
-        for (int j = 0; j < width; ++j) {
-            int index = i * width + j;
-            if (terrainGrid[index] == Secret) {
-                return { j, i }; 
-            }
-        }
-    }
-    return { -1, -1 };
-}
-
-pair<int, int> Map::GetWinPos() const {
+pair<int, int> Map::GetWinPos() const { // Get cell containing Terrain type Win
     for (int i = 0; i < height; ++i) {
         for (int j = 0; j < width; ++j) {
             int index = i * width + j;
@@ -192,17 +173,16 @@ pair<int, int> Map::GetWinPos() const {
     return { -1, -1 };
 }
 
-
-void Map::SetPlayerPos(int x, int y) {
-    if (x < 0 || x >= width || y < 0 || y >= height) {
+void Map::SetPlayerPos(int x, int y) { // Update player position on map
+    if (!WithinBounds(x, y)) {
         throw runtime_error("Invalid coordinates for player position.");
     }
     playerX = x;
     playerY = y;
 }
 
-void Map::SetEnemyPos(int index, int x, int y) {
-    if (x < 0 || x >= width || y < 0 || y >= height || index < 0 || index >=2) {
+void Map::SetEnemyPos(int index, int x, int y) { // Update enemy position on map
+    if (!WithinBounds(x, y) || index < 0 || index >= 2) {
         throw runtime_error("Enemy position could not be set");
     }
     enemyX[index] = x;
@@ -210,22 +190,26 @@ void Map::SetEnemyPos(int index, int x, int y) {
 }
 
 
-bool Map::Collision() const {
+bool Map::Collision() const { // Check if player on same cell as enemy
     return ((playerX == enemyX[0] && playerY == enemyY[0]) || (playerX == enemyX[1] && playerY == enemyY[1]));
 }
 
-int Map::GetPlayerX() const {
+int Map::GetPlayerX() const { // Return player X
     return playerX;
 }
 
-int Map::GetPlayerY() const {
+int Map::GetPlayerY() const { // Return player Y
     return playerY;
 }
 
-int Map::GetEnemyX(int index) const {
+int Map::GetEnemyX(int index) const { // Return enemy X
     return enemyX[index];
 }
 
-int Map::GetEnemyY(int index) const {
+int Map::GetEnemyY(int index) const { // Return enemy Y
     return enemyY[index];
+}
+
+bool Map::WithinBounds(int x, int y) const { // Helper: Checks cell to be in map
+    return x >= 0 && x < width && y >= 0 && y < height;
 }

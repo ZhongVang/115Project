@@ -3,17 +3,17 @@
 #include <iostream>
 using namespace std;
 
-PQ::PQ(int num) {
+PQ::PQ(int num) { // Constructor
     size = 0;
     cap = num;
     heap = new Node[cap];
 }
 
-PQ::~PQ() {
+PQ::~PQ() { // Deconstructor
     delete[] heap;
 }
 
-void PQ::Push(int v, int w) {
+void PQ::Push(int v, int w) { // Input a node
     if (size == cap) {
         throw overflow_error("Priority Queue is full");
     }
@@ -23,7 +23,7 @@ void PQ::Push(int v, int w) {
     size++;
 }
 
-Node PQ::ExtractMin() {
+Node PQ::ExtractMin() { // Takes out smallest value
     if (IsEmpty()) {
         throw underflow_error("Priority Queue is empty");
     }
@@ -34,18 +34,12 @@ Node PQ::ExtractMin() {
     return minNode;
 }
 
-Node PQ::Top() const {
-    if (IsEmpty()) {
-        throw underflow_error("Priority Queue is empty");
-    }
-    return heap[0];
-}
-
-bool PQ::IsEmpty() const {
+bool PQ::IsEmpty() const { // Helper: Checks if PQ empty
     return size == 0;
 }
 
-void PQ::HeapifyUp(int index) {
+// Heapify functions
+void PQ::HeapifyUp(int index) { 
     while (index > 0) {
         int parent = (index - 1) / 2;
         if (heap[index].weight < heap[parent].weight) {

@@ -20,7 +20,7 @@ static void DisplayInstructions() {
     cout << "-------------------------------------------------" << endl;
 }
 
-static void HandleCollision(Map& map, bool& gameOver) {
+static void HandleCollision(Map& map, bool& gameOver) { // Checks map.Collision
     if (map.Collision()) {
         system("cls");
         DisplayInstructions();
@@ -31,7 +31,7 @@ static void HandleCollision(Map& map, bool& gameOver) {
 }
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8); // For displaying
     try {
         string filename;
         int mapnum;
@@ -75,9 +75,7 @@ int main() {
             char move;
             int playerMoveCost = 0;
 
-            system("cls");
-            DisplayInstructions();
-
+            //Set player on map
             map.SetPlayerPos(player.GetX(), player.GetY());
 
             // Set enemies on the map only if they exist
@@ -88,16 +86,18 @@ int main() {
                 map.SetEnemyPos(1, enemy2.GetX(), enemy2.GetY());
             }
 
+            system("cls");
+            DisplayInstructions();
             map.Display();
 
-            while (!playerMoved) {
+            while (!playerMoved) { // Repeatedly ask for input if player has not
                 cout << "Enter your move (w/a/s/d or space): " << endl;
 
                 while (!_kbhit()) {}
                 move = _getch();
 
-                if (move == ' ') {
-                    if (hasEnemy1) {
+                if (move == ' ') { // Player inputs space, enemy moves towards player
+                    if (hasEnemy1) { 
                         enemy1.ForceMove(player.GetX(), player.GetY(), graph);
                         map.SetEnemyPos(0, enemy1.GetX(), enemy1.GetY());
                     }
@@ -111,8 +111,8 @@ int main() {
                     // Check collision after ForceMove
                     HandleCollision(map, gameOver);
                 }
-                else {
-                    playerMoveCost = player.Move(move, enemy1, enemy2, gameOver);
+                else { // Player inputs w/a/s/d
+                    playerMoveCost = player.Move(move, enemy1, enemy2, gameOver); 
 
                     if (playerMoveCost >= 0) {
                         map.SetPlayerPos(player.GetX(), player.GetY());
@@ -125,7 +125,7 @@ int main() {
                         cout << "What're you thinking?! You're running outta time!" << endl;
                     }
                 }
-                // Check collision after enemies move as well
+                // Check collision after enemies move 
                 if (!gameOver && !forced) {
                     if (hasEnemy1) {
                         enemy1.Move(player.GetX(), player.GetY(), graph, playerMoveCost);
@@ -135,12 +135,12 @@ int main() {
                         enemy2.Move(player.GetX(), player.GetY(), graph, playerMoveCost);
                         map.SetEnemyPos(1, enemy2.GetX(), enemy2.GetY());
                     }
-
+                    // Check collision after the enemies move
                     HandleCollision(map, gameOver);
                 }
             }
 
-            this_thread::sleep_for(chrono::milliseconds(300));
+            this_thread::sleep_for(chrono::milliseconds(300)); // For functionality
         }
 
 

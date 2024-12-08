@@ -22,7 +22,6 @@ private:
 public:
 	Map(int w, int h); // Constructor
 	~Map(); // Destructor
-	void SetTerrain(int x, int y, int type);
 	Terrain GetTerrain(int x, int y)const;
 	bool IsPassable(int x, int y)const;
 	int GetWidth()const;
@@ -40,4 +39,5 @@ public:
 	int GetPlayerY()const;
 	int GetEnemyX(int index)const;
 	int GetEnemyY(int index)const;
+	bool WithinBounds(int x, int y) const;
 };
