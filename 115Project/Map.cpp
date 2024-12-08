@@ -136,14 +136,14 @@ int Map::Terrain2Char(Terrain terrain) const {
 void Map::Display() const {
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
-            if (x == playerX && y == playerY) {
-                cout << "P "; 
-            }
-            else if (x == enemyX[0] && y == enemyY[0]) {
-                cout << "E ";  
+            if (x == enemyX[0] && y == enemyY[0]) {
+                cout << "E "; 
             }
             else if (x == enemyX[1] && y == enemyY[1]) {
-                cout << "E ";
+                cout << "E ";  
+            }
+            else if (x == playerX && y == playerY) {
+                cout << "P ";
             }
             else {
                 char terrainChar = Terrain2Char(GetTerrain(x, y));

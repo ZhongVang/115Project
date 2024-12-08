@@ -83,21 +83,14 @@ void Enemy::ForceMove(int playerX, int playerY, const Graph& graph) {
 	int* pred = new int[numVertex];
 	graph.Dijkstra(playerVertex, dist, pred);
 
-	int currentVertex = enemyVertex;
-	while (currentVertex != playerVertex) {
-		int nextVertex = pred[currentVertex];
-		int nextX = nextVertex / map.GetWidth();
-		int nextY = nextVertex % map.GetWidth();
+	int nextVertex = pred[enemyVertex];
+	int nextX = nextVertex / map.GetWidth();
+	int nextY = nextVertex % map.GetWidth();
 
-		// Ensure we avoid secret and wall terrain
-		if (IsValidMove(nextX, nextY)) {
-			cout << "Enemy moved to (" << nextX << ", " << nextY << ") " << endl;
-			SetPos(nextX, nextY);
-			currentVertex = nextVertex;
-		}
-		else {
-			currentVertex = playerVertex;
-		}
+	// Ensure we avoid secret and wall terrain
+	if (IsValidMove(nextX, nextY)) {
+		cout << "Enemy moved to (" << nextX << ", " << nextY << ") " << endl;
+		SetPos(nextX, nextY);
 	}
 
 	delete[] dist;
