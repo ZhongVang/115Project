@@ -20,7 +20,7 @@ void Enemy::Move(int newX, int newY) {
 void Enemy::Move(int playerX, int playerY, const Graph& graph, int playerMoveCost) {
 	// Calculate Manhattan distance between enemy and player
 	int distance = abs(playerX - x) + abs(playerY - y);
-	if (distance > 5 || map.GetTerrain(playerX, playerY) == Secret) {
+	if (distance > 8 || map.GetTerrain(playerX, playerY) == Secret) {
 		Roam();
 		return;
 	}
@@ -102,7 +102,9 @@ bool Enemy::IsValidMove(int newX, int newY) const {
 		return false;
 	}
 	Terrain destinationTerrain = map.GetTerrain(newX, newY);
-	if (destinationTerrain == Wall || destinationTerrain == Secret) {
+	if (destinationTerrain == Wall || destinationTerrain == Secret ||
+		(map.GetEnemyX(0) == newX && map.GetEnemyY(0) == newY) || 
+		(map.GetEnemyX(1) == newX && map.GetEnemyY(1) == newY)){
 		return false;
 	}
 	return true;

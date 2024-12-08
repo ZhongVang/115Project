@@ -72,7 +72,7 @@ int main() {
             char move;
             int playerMoveCost = 0;
 
-            system("cls");
+            //system("cls");
             DisplayInstructions();
 
             map.SetPlayerPos(player.GetX(), player.GetY());
@@ -137,7 +137,7 @@ int main() {
                 }
             }
 
-            this_thread::sleep_for(chrono::milliseconds(1000));
+            this_thread::sleep_for(chrono::milliseconds(500));
         }
 
 
