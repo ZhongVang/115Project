@@ -32,7 +32,7 @@ int Player::Move(char direction, const Enemy& enemy1, const Enemy& enemy2, bool 
     }
 
     // Check if the player is adjacent to the enemy and trying to move into the enemy's cell
-    if (newX == enemy.GetX() && newY == enemy.GetY()) {
+    if ((newX == enemy1.GetX() && newY == enemy1.GetY()) || (newX == enemy2.GetX() && newY == enemy2.GetY())) {
         SetPos(newX, newY);
         cout << "The enemy is in that direction! You lose!" << endl;
         gameOver = true;
